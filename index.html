@@ -1,3 +1,161 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8efff"><title>A little birthday magic ♡</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="#" id="home">a little birthday magic <span>♡</span></a><button id="sound" aria-label="Enable sound">♫ Sound off</button></header><main><aside><span class="eyebrow">MADE WITH LOVE, JUST FOR YOU</span><h1 id="chapterTitle">Your special day.</h1><p id="chapterDescription">A little surprise for my special friend.<br>One wish. A little magic. So much love.</p><div class="chapter-number"><span id="count">01</span> / 08</div></aside><div class="experience"><div id="stage" tabindex="-1" aria-label="Birthday experience"></div><div class="under"><button id="back" aria-label="Previous chapter">←</button><div id="dots" aria-label="Birthday chapters"></div><button id="next" aria-label="Next chapter">→</button></div><p id="hint" aria-live="polite"></p></div><div class="side-note">because you deserve<br>something special ♡</div></main><footer>A special birthday website made with love <span>✦</span></footer><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8efff">
+<title>A little birthday magic ♡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- PIN SCREEN -->
+<div id="pinScreen">
+  <div class="pin-box">
+    <h1>One little secret ♡</h1>
+    <p>Enter the 4-digit PIN to unlock your surprise.</p>
+
+    <input
+      type="password"
+      id="pinInput"
+      maxlength="4"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      placeholder="••••"
+      autocomplete="off"
+    >
+
+    <button id="unlockBtn" type="button">Unlock ♡</button>
+    <p id="pinMessage" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- YOUR EXISTING BIRTHDAY WEBSITE -->
+<div id="birthdayContent" hidden>
+
+<header>
+<a href="#" id="home">a little birthday magic <span>♡</span></a>
+<button id="sound" aria-label="Enable sound">♫ Sound off</button>
+</header>
+
+<main>
+<aside>
+<span class="eyebrow">MADE WITH LOVE, JUST FOR YOU</span>
+<h1 id="chapterTitle">Your special day.</h1>
+<p id="chapterDescription">
+A little surprise for my special friend.<br>
+One wish. A little magic. So much love.
+</p>
+<div class="chapter-number">
+<span id="count">01</span> / 08
+</div>
+</aside>
+
+<div class="experience">
+<div id="stage" tabindex="-1" aria-label="Birthday experience"></div>
+<div class="under">
+<button id="back" aria-label="Previous chapter">←</button>
+<div id="dots" aria-label="Birthday chapters"></div>
+<button id="next" aria-label="Next chapter">→</button>
+</div>
+<p id="hint" aria-live="polite"></p>
+</div>
+
+<div class="side-note">
+because you deserve<br>something special ♡
+</div>
+</main>
+
+<footer>
+A special birthday website made with love <span>✦</span>
+</footer>
+
+</div>
+
+<style>
+#pinScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f8efff;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.pin-box {
+  width: 100%;
+  max-width: 360px;
+  padding: 35px 25px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #d9c5e8;
+}
+
+.pin-box h1 { color: #8956a8; }
+.pin-box p { color: #777; }
+
+#pinInput {
+  width: 80%;
+  padding: 14px;
+  margin: 15px 0;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 12px;
+  border: 2px solid #d9b9eb;
+  border-radius: 12px;
+}
+
+#unlockBtn {
+  padding: 12px 30px;
+  background: #a879c4;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#pinMessage {
+  color: #d34d76;
+  min-height: 20px;
+}
+</style>
+
+<script>
+const correctPIN = "2717"; // CHANGE THIS TO YOUR 4-DIGIT PIN
+
+const pinScreen = document.getElementById("pinScreen");
+const birthdayContent = document.getElementById("birthdayContent");
+const pinInput = document.getElementById("pinInput");
+const pinMessage = document.getElementById("pinMessage");
+
+function unlockWebsite() {
+  if (pinInput.value === correctPIN) {
+    pinScreen.style.display = "none";
+    birthdayContent.hidden = false;
+
+    // Load your original birthday website JavaScript
+    const script = document.createElement("script");
+    script.src = "app.js";
+    document.body.appendChild(script);
+
+  } else {
+    pinMessage.textContent = "Incorrect PIN. Try again! ♡";
+    pinInput.value = "";
+    pinInput.focus();
+  }
+}
+
+document.getElementById("unlockBtn").addEventListener("click", unlockWebsite);
+
+pinInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") unlockWebsite();
+});
+</script>
+
+</body>
+</html>
